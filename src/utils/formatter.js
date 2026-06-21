@@ -1,4 +1,20 @@
 /**
+ * Static dictionary array matching genre IDs to their official presentation titles.
+ * @type {Array<{id: number, title: string}>}
+ */
+export const genres = [
+  { id: 1, title: "Personal Growth" },
+  { id: 2, title: "Investigative Journalism" },
+  { id: 3, title: "History" },
+  { id: 4, title: "Comedy" },
+  { id: 5, title: "Entertainment" },
+  { id: 6, title: "Business" },
+  { id: 7, title: "Fiction" },
+  { id: 8, title: "News" },
+  { id: 9, title: "Kids and Family" }
+];
+
+/**
  * Formats an ISO date string into a clean, human-readable format.
  * @param {string} dateStr - The ISO date string from the API.
  * @returns {string} Formatted date string.
@@ -23,17 +39,8 @@ export const getGenreNames = (genreIds) => {
 
   const ids = Array.isArray(genreIds) ? genreIds.map(Number) : genreIds.split(',').map(Number);
 
-  const genreMap = {
-    1: "Personal Growth",
-    2: "True Crime and Investigative Journalism",
-    3: "History",
-    4: "Comedy",
-    5: "Entertainment",
-    6: "Business",
-    7: "Fiction",
-    8: "News",
-    9: "Kids and Family",
-  };
-
-  return ids.map((id) => genreMap[id] || "Unknown");
+  return ids.map((id) => {
+    const found = genres.find((g) => g.id === id);
+    return found ? found.title : "Unknown";
+  });
 };
